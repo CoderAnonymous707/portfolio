@@ -13,36 +13,6 @@ body {
   'opsz' 48
 }
 
-#bottom-bar {
-    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 5%, #bdbfce 30%);
-    /*border: 1px solid black;*/
-
-    position: fixed;
-    margin: 0px -8px -8px -8px;
-    bottom: 0px; 
-    width: 100%;
-}
-
-#bottom-bar a {
-    margin: 0px 30px 0px 30px;
-    background: none;
-    border: none;
-
-    position: relative;
-    top: -70px;
-
-    font-family: "Inter", Arial;
-    font-size: 18px;
-    text-decoration: none;
-    color: black;
-    transition-duration: 0.5s;
-}
-
-#bottom-bar a:hover {
-    cursor: pointer;
-    letter-spacing: 5px;
-}
-
 #side-bar {
     background-color: #a12521;
     height: 100%; 
@@ -138,48 +108,6 @@ body {
 
 }
 
-#works-content #vana {
-    background-image: url("Images/Vana\ Render.png");
-    background-size: 180%;
-    background-position: -100px 0px;
-}
-
-#works-content #aaruthal {
-    background-image: url("Images/Aaruthal\ Render.png");
-    background-size: 100%;
-    background-position: 0px -100px;
-}
-
-#works-content #daycare {
-    background-image: url("Images/Daycare\ Render.png");
-    background-size: 170%;
-    background-position: -200px 0px;
-}
-
-#works-content #majonghor {
-    background-image: url("Images/House Majonghor Render.png");
-    background-size: 140%;
-    background-position: -130px 0px;
-}
-
-#works-content #thiranagam {
-    background-image: url("Images/Thiranagam Render.png");
-    background-size: 140%;
-    background-position: -130px 0px;
-}
-
-#works-content #living-kitchen {
-    background-image: url("Images/Kitchen Render.png");
-    background-size: 125%;
-    background-position: -100px -10px;
-}
-
-#works-content #ekalvya {
-    background-image: url("Images/Ekalvya Render.png");
-    background-size: 125%;
-    background-position: -100px -10px;
-}
-
 #works-content #s1 {
     background-color: rgba(39, 39, 39, 0.8);
     background-size: 140%;
@@ -197,6 +125,10 @@ body {
 
     height: 22vw;
     width: 30vw;
+
+    background-image: var(--bg);
+    background-size: var(--size);
+    background-position: var(--pos);
 }
 
 .work-card p {
@@ -346,10 +278,20 @@ body {
 #gallery-img {
     transition: opacity 0.3s ease;
     opacity: 0;
+
+    --zoom: 1;
+    transition: transform 0.2s ease;
+    cursor: zoom-in;
+    transform: scale(var(--zoom));
+    transform-origin: center center;
 }
 
 #gallery-img.loaded {
     opacity: 1;
+}
+
+#gallery-img.zoomed {
+    cursor: zoom-out;
 }
 
 /* GLOBAL LOADER */
@@ -407,4 +349,43 @@ body {
     height: 50px;
     animation: spin 1s linear infinite;
     margin-bottom: 15px;
+}
+
+#bottom-bar {
+    background: white;
+    padding: 1vw 3vw 1.5vw 3vw;
+
+    font-family: "Inter", Arial; 
+    font-size: 0.8vw;
+    color: #a12521;
+
+    position: fixed;
+    left: -8px;
+    bottom: 0;
+
+    width: 100%;
+}
+
+#bottom-bar a {
+    text-underline-offset: 0.3vw;
+    text-decoration: underline white /*rgba(255, 255, 255, 0.3)*/;
+    color: #a12521;
+    cursor: pointer;
+
+    padding: 0px 20px;
+}
+
+#bottom-bar a:hover {
+    text-decoration: underline rgba(161, 37, 33, 1);
+    transition-duration: 0.4s;
+}
+
+#bottom-bar a#grayed {
+    color: gray;
+    text-decoration: bold;
+}
+
+#bottom-bar a#grayed:hover {
+    text-decoration: none;
+    cursor: default
 }

@@ -73,6 +73,9 @@ overlay.addEventListener('click', (e) => {
 // LOADING MECHANISM 
 
 function updateGalleryImage() {
+    // Reset zoom state whenever a new image is loaded
+    resetZoom();
+
     // 1. Hide the old image and show the loader
     galleryImg.classList.remove('loaded');
     loader.style.display = 'block';
@@ -94,6 +97,53 @@ galleryImg.onload = function() {
     galleryImg.classList.add('loaded'); // Fade in image
     preloadNext();
 };
+
+// 3x ZOOM MECHANISM
+let zoomLevel = 1;
+const ZOOM_STEP = 1;
+const MAX_ZOOM = 3;
+
+function applyZoom() {
+    galleryImg.style.setProperty('--zoom', zoomLevel);
+    galleryImg.classList.toggle('is-zoomed', zoomLevel > 1);
+
+    if (zoomLevel === 1) {
+        galleryImg.style.transformOrigin = 'center center';
+    }
+}
+
+function resetZoom() {
+    zoomLevel = 1;
+    applyZoom();
+}
+
+// Click to step up (1x -> 2x -> 3x -> 1x)
+galleryImg.addEventListener('click', (e) => {
+    e.stopPropagation();
+    zoomLevel = zoomLevel >= MAX_ZOOM ? 1 : zoomLevel + ZOOM_STEP;
+    applyZoom();
+});
+
+// Optional: scroll wheel to zoom in/out smoothly
+galleryImg.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const delta = e.deltaY < 0 ? 0.5 : -0.5;
+    zoomLevel = Math.min(MAX_ZOOM, Math.max(1, Number((zoomLevel + delta).toFixed(2))));
+    applyZoom();
+}, { passive: false });
+
+// Pan around while zoomed in
+galleryImg.addEventListener('mousemove', (e) => {
+    if (zoomLevel <= 1) return;
+
+    const rect = galleryImg.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+    galleryImg.style.transformOrigin = `${x}% ${y}%`;
+});
 
 // GLOBAL PRELOADING MECHANISM
 
